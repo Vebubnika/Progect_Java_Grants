@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Драйвер SQLite -->
+        <property name="hibernate.connection.driver_class">org.sqlite.JDBC</property>
+        <!-- Файл БД SQLite (создастся автоматически при первом подключении) -->
+        <property name="hibernate.connection.url">jdbc:sqlite:grants.db</property>
+        <!-- Диалект SQLite из hibernate-community-dialects -->
+        <property name="hibernate.dialect">org.hibernate.community.dialect.SQLiteDialect</property>
+        <!-- Управление схемой: create пересоздаёт таблицы при каждом старте -->
+        <property name="hibernate.hbm2ddl.auto">create</property>
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Сущности -->
+        <mapping class="org.example.entity.BusinessType"/>
+        <mapping class="org.example.entity.Company"/>
+        <mapping class="org.example.entity.GrantRecord"/>
+    </session-factory>
+</hibernate-configuration>
